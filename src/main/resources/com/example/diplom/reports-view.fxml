@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="com.example.diplom.ui.ReportsController">
+    <top>
+        <VBox spacing="8" style="-fx-padding: 10;">
+            <Label text="Отчёты" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+            <Label wrapText="true" text="ТЗ: (1) студенты выбранной группы по зонам и причинам; (2) все студенты по зонам и причинам; (3) история постановки/снятия по студенту. Экспорт в Excel и Word."
+                   style="-fx-text-fill: -fx-mid-text-color;"/>
+            <HBox spacing="8" styleClass="report-param-row">
+                <Label text="Тип отчёта:" minWidth="90"/>
+                <ComboBox fx:id="reportTypeBox" minWidth="320" HBox.hgrow="ALWAYS"/>
+            </HBox>
+            <HBox fx:id="groupParamRow" spacing="6" styleClass="report-param-row">
+                <Label text="Группа:" minWidth="90"/>
+                <ComboBox fx:id="reportGroupBox" prefWidth="220"/>
+            </HBox>
+            <HBox fx:id="studentParamRow" spacing="6" styleClass="report-param-row">
+                <Label text="Студент:" minWidth="90"/>
+                <ComboBox fx:id="reportStudentBox" prefWidth="320"/>
+            </HBox>
+            <Button text="Построить отчёт" onAction="#onGenerateReport"/>
+        </VBox>
+    </top>
+    <center>
+        <VBox spacing="8" minHeight="280" minWidth="200">
+            <padding><Insets top="0" right="10" bottom="10" left="10"/></padding>
+            <TableView fx:id="reportTable" minHeight="0" VBox.vgrow="ALWAYS"/>
+            <HBox spacing="8">
+                <Button text="Экспорт Excel" onAction="#onExportExcel"/>
+                <Button text="Экспорт Word" onAction="#onExportWord"/>
+            </HBox>
+        </VBox>
+    </center>
+    <bottom>
+        <Label fx:id="statusLabel" text="Готово" style="-fx-padding: 8;"/>
+    </bottom>
+</BorderPane>

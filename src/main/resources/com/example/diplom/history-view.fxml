@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="com.example.diplom.ui.HistoryController">
+    <top>
+        <VBox spacing="4" style="-fx-padding: 10 10 0 10;">
+            <Label text="Постановка и снятие с учёта" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+            <Label wrapText="true" text="ТЗ: какой студент, когда поставлен/снят, по какой причине (привязка к зоне через причину)."
+                   style="-fx-text-fill: -fx-mid-text-color;"/>
+        </VBox>
+    </top>
+    <center>
+        <VBox spacing="8" minHeight="280" minWidth="200">
+            <padding><Insets top="6" right="10" bottom="10" left="10"/></padding>
+            <TableView fx:id="historyTable" minHeight="0" VBox.vgrow="ALWAYS"/>
+            <HBox spacing="8">
+                <Label text="Поиск студента по ФИО:"/>
+                <TextField fx:id="historyStudentSearchField" HBox.hgrow="ALWAYS" promptText="Введите ФИО полностью или частично"/>
+            </HBox>
+            <HBox spacing="8">
+                <ComboBox fx:id="historyStudentBox" prefWidth="250"/>
+                <ComboBox fx:id="historyReasonBox" prefWidth="280"/>
+                <DatePicker fx:id="historyStartDate"/>
+                <DatePicker fx:id="historyEndDate"/>
+            </HBox>
+            <HBox spacing="8">
+                <Button text="Добавить / Обновить" onAction="#onSaveHistory"/>
+                <Button text="Удалить" onAction="#onDeleteHistory"/>
+            </HBox>
+        </VBox>
+    </center>
+    <bottom>
+        <Label fx:id="statusLabel" text="Готово" style="-fx-padding: 8;"/>
+    </bottom>
+</BorderPane>

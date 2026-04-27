@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="com.example.diplom.ui.MainAppController">
+    <left>
+        <VBox spacing="4" minWidth="220" maxWidth="260" styleClass="sidebar">
+            <padding>
+                <Insets top="14" right="12" bottom="14" left="12"/>
+            </padding>
+            <Label text="Учет студентов" styleClass="app-title" wrapText="true"/>
+            <Label text="Справочники, учет, отчёты" styleClass="app-subtitle" wrapText="true"/>
+            <Separator/>
+            <fx:define>
+                <ToggleGroup fx:id="navGroup"/>
+            </fx:define>
+            <ToggleButton text="Справочники" toggleGroup="$navGroup" maxWidth="Infinity" focusTraversable="false" styleClass="nav-item" onAction="#onNavDictionaries" selected="true"/>
+            <ToggleButton text="Студенты" toggleGroup="$navGroup" maxWidth="Infinity" focusTraversable="false" styleClass="nav-item" onAction="#onNavStudents"/>
+            <ToggleButton text="Постановка / снятие" toggleGroup="$navGroup" maxWidth="Infinity" focusTraversable="false" styleClass="nav-item" onAction="#onNavHistory"/>
+            <ToggleButton text="Отчёты" toggleGroup="$navGroup" maxWidth="Infinity" focusTraversable="false" styleClass="nav-item" onAction="#onNavReports"/>
+        </VBox>
+    </left>
+    <center>
+        <StackPane fx:id="contentStack" styleClass="content-area"/>
+    </center>
+</BorderPane>

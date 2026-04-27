@@ -1,0 +1,36 @@
+/* Боковое меню и основная зона (ТЗ: отдельные разделы в одном окне) */
+.sidebar {
+    -fx-background-color: -fx-color, derive(-fx-base, -8%);
+    -fx-border-color: derive(-fx-base, -15%);
+    -fx-border-width: 0 1 0 0;
+}
+
+.app-title {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+
+.app-subtitle {
+    -fx-font-size: 11px;
+    -fx-text-fill: -fx-mid-text-color;
+}
+
+.nav-item {
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 8 10 8 10;
+    -fx-background-radius: 4;
+    -fx-content-display: LEFT;
+}
+
+.nav-item:selected {
+    -fx-font-weight: bold;
+}
+
+.content-area {
+    -fx-background-color: -fx-background;
+}
+
+.report-param-row {
+    -fx-alignment: CENTER_LEFT;
+    -fx-spacing: 6;
+}

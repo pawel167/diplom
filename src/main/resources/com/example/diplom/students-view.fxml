@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="com.example.diplom.ui.StudentsController">
+    <top>
+        <VBox spacing="4" style="-fx-padding: 10 10 0 10;">
+            <Label text="Студенты" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+            <Label wrapText="true" text="ТЗ: цепочка специальность → группа → студент. Фильтр по ФИО — для быстрого поиска."
+                   style="-fx-text-fill: -fx-mid-text-color;"/>
+        </VBox>
+    </top>
+    <center>
+        <VBox spacing="8" minHeight="280" minWidth="200">
+            <padding><Insets top="6" right="10" bottom="10" left="10"/></padding>
+            <HBox spacing="8">
+                <Label text="Поиск по ФИО:"/>
+                <TextField fx:id="studentFilterField" HBox.hgrow="ALWAYS" promptText="введите часть фамилии или имени"/>
+            </HBox>
+            <TableView fx:id="studentsTable" minHeight="0" VBox.vgrow="ALWAYS"/>
+            <HBox spacing="8">
+                <TextField fx:id="studentNameField" promptText="ФИО"/>
+                <DatePicker fx:id="studentBirthDate"/>
+                <ComboBox fx:id="studentGroupBox" prefWidth="240"/>
+            </HBox>
+            <HBox spacing="8">
+                <Button text="Добавить / Обновить" onAction="#onSaveStudent"/>
+                <Button text="Удалить" onAction="#onDeleteStudent"/>
+            </HBox>
+        </VBox>
+    </center>
+    <bottom>
+        <Label fx:id="statusLabel" text="Готово" style="-fx-padding: 8;"/>
+    </bottom>
+</BorderPane>

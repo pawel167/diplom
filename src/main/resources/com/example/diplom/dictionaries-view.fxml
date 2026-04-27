@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="com.example.diplom.ui.DictionariesController">
+    <top>
+        <VBox spacing="6" style="-fx-padding: 10;">
+            <Label text="Справочники" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+            <Label wrapText="true" text="ТЗ: специальности, группы, кл. руководители, зоны (цвета), причины по зонам. Связи: специальность → группа → студент; кл. рук. → группа; зона → причины."
+                   style="-fx-text-fill: -fx-mid-text-color;"/>
+            <HBox spacing="8">
+                <Label text="Таблица:"/>
+                <ComboBox fx:id="dictionaryTypeBox" prefWidth="240"/>
+                <Button text="Обновить" onAction="#onLoadDictionary"/>
+            </HBox>
+        </VBox>
+    </top>
+    <center>
+        <VBox spacing="8" minHeight="320" minWidth="200">
+            <padding><Insets top="0" right="10" bottom="10" left="10"/></padding>
+            <TableView fx:id="dictionaryTable" minHeight="0" VBox.vgrow="ALWAYS">
+            </TableView>
+            <HBox spacing="8">
+                <TextField fx:id="dictionaryMainField" promptText="Название / ФИО / Причина"/>
+                <TextField fx:id="dictionarySecondField" promptText="Доп. поле"/>
+                <ComboBox fx:id="dictionaryParentBox" prefWidth="240"/>
+            </HBox>
+            <HBox spacing="8">
+                <Button text="Добавить / Обновить" onAction="#onSaveDictionary"/>
+                <Button text="Удалить" onAction="#onDeleteDictionary"/>
+            </HBox>
+        </VBox>
+    </center>
+    <bottom>
+        <Label fx:id="statusLabel" text="Готово" style="-fx-padding: 8;"/>
+    </bottom>
+</BorderPane>
